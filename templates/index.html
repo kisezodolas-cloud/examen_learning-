@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimateur Immobilier AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f0f2f5; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            padding: 10px;
+        }
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            max-width: 450px; 
+            width: 100%; 
+        }
+        h2 { color: #1a1a1a; margin-top: 0; text-align: center; }
+        .description { font-size: 0.9em; color: #636e72; margin-bottom: 25px; line-height: 1.5; text-align: center; }
+        
+        label { display: block; margin-top: 15px; font-size: 0.85em; font-weight: 600; color: #2d3436; }
+        input { 
+            width: 100%; padding: 14px; margin-top: 6px; border: 2px solid #e1e8ed; 
+            border-radius: 10px; box-sizing: border-box; transition: border 0.3s;
+        }
+        input:focus { border-color: #28a745; outline: none; }
+        
+        button { 
+            width: 100%; padding: 15px; background-color: #28a745; color: white; 
+            border: none; border-radius: 10px; cursor: pointer; margin-top: 30px; 
+            font-weight: 700; font-size: 1em; transition: background 0.3s;
+        }
+        button:hover { background-color: #218838; }
+        
+        .result { 
+            margin-top: 30px; padding: 20px; background: #c96798; color: white; 
+            border-radius: 12px; text-align: center; font-size: 1.3em; font-weight: 700;
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Mobile */
+        @media (max-width: 480px) {
+            .container { padding: 20px; border-radius: 0; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🏡 Estimateur AI</h2>
+        <p class="description">
+            Obtenez une estimation instantanée de la valeur de votre maison grâce à notre algorithme basé sur l'IA.
+        </p>
+        <form method="POST">
+            <label>Surface Terrain (sqft)</label>
+            <input type="number" name="LotArea" step="any" required>
+            <label>Année de Construction</label>
+            <input type="number" name="YearBuilt" required>
+            <label>Surface 1er étage (sqft)</label>
+            <input type="number" name="1stFlrSF" step="any" required>
+            <label>Surface 2ème étage (sqft)</label>
+            <input type="number" name="2ndFlrSF" step="any" required>
+            <label>Nombre de Salles de bain</label>
+            <input type="number" name="FullBath" required>
+            <label>Nombre de Chambres</label>
+            <input type="number" name="BedroomAbvGr" required>
+            <label>Nombre Total de Pièces</label>
+            <input type="number" name="TotRmsAbvGrd" required>
+            
+            <button type="submit">Prédire le prix</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">Estimation : ${{ "{:,.2f}".format(prediction) }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
